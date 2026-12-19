@@ -1,0 +1,50 @@
+.nav-client {
+  flex: none;
+  padding: 7px 3px;
+  color: var(--text-dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.nav-client:hover { color: var(--accent); }
+
+.hero-visual { min-width: 0; }
+
+.hero-scene {
+  position: relative;
+  height: clamp(180px, 30vh, 300px);
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #202715 0, transparent 70%);
+}
+
+.hero-scene::before {
+  position: absolute;
+  inset: 5% 0;
+  content: '';
+  background: repeating-linear-gradient(90deg, var(--line-soft) 0 1px, transparent 1px 28px),
+              repeating-linear-gradient(var(--line-soft) 0 1px, transparent 1px 28px);
+  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 72%);
+}
+
+.hero-scene canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .nav .wrap-wide { gap: 8px; }
+  .nav-right { gap: 6px; }
+  .langtoggle button { padding-inline: 7px; }
+  .hero-scene { height: 180px; }
+}
+
+@media (max-width: 420px) {
+  .nav .wrap-wide { padding-inline: 14px; }
+  .nav-client { font-size: 12px; }
+  .nav-cv { padding-inline: 9px; font-size: 12px; }
+  .nav-cv > [aria-hidden] { display: none; }
+  .sec-title { font-size: clamp(42px, 12vw, 54px); }
+}
