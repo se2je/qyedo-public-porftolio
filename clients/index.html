@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="1254">
   <link rel="canonical" href="https://se2je.github.io/qyedo-public-porftolio/clients/">
   <link rel="stylesheet" href="../assets/clients.css?v=3">
-  <link rel="stylesheet" href="../assets/clients-demo.css">
+  <link rel="stylesheet" href="../assets/clients-demo.css?v=2">
   <script src="../assets/clients.js?v=3" defer></script>
 </head>
 <body>
@@ -45,16 +45,18 @@
         </div>
       </div>
       <section id="demo" class="demo-stage" aria-label="Интерактивные примеры">
-        <div class="demo-dock" hidden>
-          <div class="demo-tabs" aria-label="Выбрать демо">
-            <button type="button" id="example-tab-site" data-target="example-site">Сайт</button>
-            <button type="button" id="example-tab-store" data-target="example-store">Магазин</button>
-            <button type="button" id="example-tab-crm" data-target="example-crm">CRM</button>
-            <button type="button" id="example-tab-bot" data-target="example-bot">Бот</button>
-          </div>
-        </div>
         <div class="demo-device">
-          <div class="demo-bezel" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="demo-toolbar">
+            <div class="demo-bezel" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="demo-dock" hidden>
+              <div class="demo-tabs" aria-label="Выбрать демо">
+                <button type="button" id="example-tab-site" data-target="example-site">Сайт</button>
+                <button type="button" id="example-tab-store" data-target="example-store">Магазин</button>
+                <button type="button" id="example-tab-crm" data-target="example-crm">CRM</button>
+                <button type="button" id="example-tab-bot" data-target="example-bot">Бот</button>
+              </div>
+            </div>
+          </div>
           <div class="demo-screen">
             <section id="example-site" class="example example-site">
               <img src="../assets/img/demo-kontur.webp" alt="" width="1280" height="853" fetchpriority="high">
