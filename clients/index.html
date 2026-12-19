@@ -15,8 +15,8 @@
   <meta property="og:image:height" content="1254">
   <link rel="canonical" href="https://se2je.github.io/qyedo-public-porftolio/clients/">
   <link rel="stylesheet" href="../assets/clients.css?v=3">
-  <link rel="stylesheet" href="../assets/clients-demo.css?v=2">
-  <script src="../assets/clients.js?v=3" defer></script>
+  <link rel="stylesheet" href="../assets/clients-demo.css?v=3">
+  <script src="../assets/clients.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -87,8 +87,15 @@
                   <h2>Wave 01</h2>
                   <strong class="store-price">8 900 ₽</strong>
                   <button class="demo-action" type="button" id="demo-buy" aria-pressed="false">В корзину <span aria-hidden="true">+</span></button>
+                  <button class="anc-toggle" type="button" id="demo-anc" aria-pressed="false">Шумоподавление <i aria-hidden="true"></i></button>
                 </div>
-                <img src="../assets/img/demo-sonora.webp" alt="Наушники Wave 01" width="800" height="1000">
+                <div class="store-preview-art">
+                  <img src="../assets/img/demo-sonora.webp" alt="Наушники Wave 01" width="800" height="1000">
+                  <div class="sound-meter" aria-hidden="true">
+                    <div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <span>Внешний шум</span>
+                  </div>
+                </div>
               </div>
             </section>
             <section id="example-crm" class="example example-crm" hidden>
@@ -115,15 +122,34 @@
               <output class="crm-status" id="demo-deal-status" aria-live="polite">Переведите заявку в следующий этап.</output>
             </section>
             <section id="example-bot" class="example example-bot" hidden>
-              <div class="bot-preview-top"><span class="bot-avatar" aria-hidden="true">Б</span><div><h2>Бот студии «Баланс»</h2><p>Помощник по записи</p></div></div>
-              <div class="bot-chat" aria-live="polite" aria-atomic="true">
-                <p id="demo-question" class="bot-question" hidden></p>
-                <p id="demo-reply" class="bot-reply">Привет! Помогу выбрать занятие и подскажу, когда есть свободные места.</p>
+              <header class="bot-preview-top">
+                <span class="bot-avatar" aria-hidden="true">Б</span>
+                <div><h2>Студия «Баланс»</h2><p><span class="bot-online" aria-hidden="true"></span> Бот для записи на занятия</p></div>
+                <button class="bot-reset" type="button">Сбросить чат</button>
+              </header>
+              <div class="bot-thread">
+                <p class="bot-day">Сегодня</p>
+                <div class="bot-chat" role="log" aria-label="Сообщения" aria-relevant="additions">
+                  <div class="bot-message bot-reply">
+                    <p>Привет! Я бот студии «Баланс». Подскажу расписание, стоимость занятия или помогу записаться ✨</p>
+                    <time></time>
+                  </div>
+                </div>
+                <div class="bot-typing" role="status" hidden>
+                  <span class="bot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  Бот печатает
+                </div>
               </div>
-              <div class="bot-options" aria-label="Вопросы боту">
-                <button type="button" data-bot="schedule">Расписание</button>
-                <button type="button" data-bot="price">Сколько стоит?</button>
-                <button type="button" data-bot="book">Хочу записаться</button>
+              <div class="bot-footer">
+                <div class="bot-options" aria-label="Быстрые вопросы">
+                  <button type="button" data-bot="schedule">Расписание</button>
+                  <button type="button" data-bot="price">Сколько стоит?</button>
+                  <button type="button" data-bot="book">Хочу записаться</button>
+                </div>
+                <form class="bot-compose" aria-label="Сообщение боту">
+                  <input type="text" maxlength="160" placeholder="Напишите боту…" aria-label="Ваше сообщение" autocomplete="off">
+                  <button type="submit" aria-label="Отправить сообщение">↑</button>
+                </form>
               </div>
             </section>
           </div>

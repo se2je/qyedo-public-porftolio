@@ -108,25 +108,107 @@
     }
   });
 
-  const botQuestions = demo.querySelectorAll('[data-bot]');
-  const question = document.getElementById('demo-question');
-  const reply = document.getElementById('demo-reply');
-  const replies = {
-    schedule: 'Сегодня есть места на 18:30. Завтра можно прийти в 09:00 или 19:00.',
-    price: 'Пробное занятие стоит 700 ₽. Коврик и инвентарь включены.',
-    book: 'Могу предложить сегодня в 18:30. В рабочем боте здесь можно подтвердить запись.'
-  };
-  botQuestions.forEach(button => {
-    button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => {
-      botQuestions.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-      question.textContent = button.textContent;
-      question.hidden = false;
-      reply.textContent = replies[button.dataset.bot];
-      if (!motion.matches && reply.animate) {
-        reply.animate([{ opacity: 0.4, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }], 250);
-      }
-    });
+  const anc = document.getElementById('demo-anc');
+  const noiseLabel = demo.querySelector('.sound-meter span');
+  anc.addEventListener('click', () => {
+    const active = anc.getAttribute('aria-pressed') !== 'true';
+    anc.setAttribute('aria-pressed', String(active));
+    anc.closest('.example-store').classList.toggle('anc-active', active);
+    noiseLabel.textContent = active ? 'Шум приглушён' : 'Внешний шум';
+  });
+
+  const chat = demo.querySelector('.bot-chat');
+  const thread = demo.querySelector('.bot-thread');
+  const typing = demo.querySelector('.bot-typing');
+  const composer = demo.querySelector('.bot-compose');
+  const chatInput = composer.querySelector('input');
+  const greeting = chat.firstElementChild;
+  const timeFormat = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  const replyQueue = [];
+  let replyTimer;
+  let awaitingBooking = false;
+
+  function stamp(time) {
+    const now = new Date();
+    time.dateTime = now.toISOString();
+    time.textContent = timeFormat.format(now);
+  }
+
+  function scrollChat() {
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function addMessage(text, kind) {
+    const message = document.createElement('div');
+    const body = document.createElement('p');
+    const time = document.createElement('time');
+    message.classList.add('bot-message', kind);
+    body.textContent = text;
+    stamp(time);
+    message.append(body, time);
+    chat.append(message);
+    scrollChat();
+  }
+
+  function replyTo(text, intent) {
+    if (awaitingBooking && /(^|\s)18[:.]30|^(да|подтверждаю)[.!]?$/i.test(text)) {
+      awaitingBooking = false;
+      return 'Готово! В демо вы записаны на сегодня, 18:30. Возьмите удобную одежду, коврик уже ждёт вас.';
+    }
+    if (intent === 'schedule' || /расписан|врем[яени]|когда|свободн/i.test(text)) {
+      return 'Сегодня есть места на 18:30. Завтра можно прийти в 09:00 или 19:00.';
+    }
+    if (intent === 'price' || /цен[ауеы]|стоимост|стоит|сколько|оплат/i.test(text)) {
+      return 'Пробное занятие стоит 700 ₽. Коврик и инвентарь включены.';
+    }
+    if (intent === 'book' || /запис|брон|подтверд/i.test(text)) {
+      awaitingBooking = true;
+      return 'Могу предложить сегодня в 18:30. Напишите «Да», чтобы подтвердить демо-запись.';
+    }
+    return 'Могу подсказать расписание, стоимость или помочь с записью. Выберите быстрый вопрос или напишите своими словами.';
+  }
+
+  function deliverReply() {
+    if (!replyQueue.length) {
+      typing.hidden = true;
+      return;
+    }
+    typing.hidden = false;
+    scrollChat();
+    replyTimer = setTimeout(() => {
+      replyTimer = undefined;
+      const { text, intent } = replyQueue.shift();
+      typing.hidden = true;
+      addMessage(replyTo(text, intent), 'bot-reply');
+      deliverReply();
+    }, motion.matches ? 0 : 650);
+  }
+
+  function sendMessage(text, intent) {
+    if (!text || replyQueue.length >= 5) return false;
+    addMessage(text, 'bot-question');
+    replyQueue.push({ text, intent });
+    if (replyTimer === undefined) deliverReply();
+    return true;
+  }
+
+  stamp(greeting.querySelector('time'));
+  demo.querySelectorAll('[data-bot]').forEach(button => {
+    button.addEventListener('click', () => sendMessage(button.textContent.trim(), button.dataset.bot));
+  });
+  composer.addEventListener('submit', event => {
+    event.preventDefault();
+    if (sendMessage(chatInput.value.trim())) chatInput.value = '';
+  });
+  demo.querySelector('.bot-reset').addEventListener('click', () => {
+    clearTimeout(replyTimer);
+    replyTimer = undefined;
+    replyQueue.length = 0;
+    awaitingBooking = false;
+    typing.hidden = true;
+    chat.replaceChildren(greeting);
+    chatInput.value = '';
+    thread.scrollTop = 0;
   });
 
   const device = demo.querySelector('.demo-device');
@@ -138,10 +220,16 @@
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
     device.style.setProperty('--tilt-x', (6 - y * 8) + 'deg');
     device.style.setProperty('--tilt-y', (-11 + x * 14) + 'deg');
+    device.style.setProperty('--photo-x', x * 19 + 'px');
+    device.style.setProperty('--photo-y', y * 14 + 'px');
+    device.style.setProperty('--photo-rotate', x * 13 + 'deg');
+    device.style.setProperty('--photo-skew', x * -11 + 'deg');
+    device.style.setProperty('--site-x', x * -19 + 'px');
+    device.style.setProperty('--site-y', y * -14 + 'px');
   });
   function resetTilt() {
-    device.style.removeProperty('--tilt-x');
-    device.style.removeProperty('--tilt-y');
+    ['--tilt-x', '--tilt-y', '--photo-x', '--photo-y', '--photo-rotate', '--photo-skew', '--site-x', '--site-y']
+      .forEach(property => device.style.removeProperty(property));
   }
   device.addEventListener('pointerleave', resetTilt);
   tiltAvailable.addEventListener('change', resetTilt);
@@ -186,13 +274,28 @@
   }
 
   const progress = document.querySelector('.scroll-progress');
+  const hero = document.querySelector('.hero');
+  let scheduled = false;
   function paintProgress() {
+    scheduled = false;
     const range = document.documentElement.scrollHeight - window.innerHeight;
     const position = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
     progress.style.transform = 'scaleX(' + position + ')';
+    if (!motion.matches) {
+      hero.style.setProperty('--hero-parallax', Math.max(0, Math.min(108, window.scrollY * 0.26)) + 'px');
+    } else {
+      hero.style.removeProperty('--hero-parallax');
+    }
   }
 
-  window.addEventListener('scroll', paintProgress, { passive: true });
-  new ResizeObserver(paintProgress).observe(document.body);
+  function queuePaint() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(paintProgress);
+  }
+
+  window.addEventListener('scroll', queuePaint, { passive: true });
+  motion.addEventListener('change', queuePaint);
+  new ResizeObserver(queuePaint).observe(document.body);
   paintProgress();
 })();
