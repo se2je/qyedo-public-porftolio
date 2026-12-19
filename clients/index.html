@@ -4,18 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141222">
-  <title>Сайты для бизнеса под ключ — Виталий Левин</title>
-  <meta name="description" content="Виталий Левин. Разрабатываю сайты для бизнеса с админкой, интернет-магазины с эквайрингом, лендинги и веб-сервисы под задачу.">
+  <title>Сайты, CRM и Telegram-боты для бизнеса — Виталий Левин</title>
+  <meta name="description" content="Виталий Левин. Разрабатываю сайты и магазины с онлайн-оплатой, CRM и Telegram-ботов. Попробуйте интерактивные демо.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Сайты для бизнеса под ключ — Виталий Левин">
-  <meta property="og:description" content="Лендинги, сайты с админкой и интернет-магазины с онлайн-оплатой. От идеи до запуска.">
+  <meta property="og:title" content="Сайты, CRM и Telegram-боты для бизнеса — Виталий Левин">
+  <meta property="og:description" content="Сайты, магазины с онлайн-оплатой, CRM и Telegram-боты. Попробуйте интерактивные демо.">
   <meta property="og:url" content="https://se2je.github.io/qyedo-public-porftolio/clients/">
   <meta property="og:image" content="https://se2je.github.io/qyedo-public-porftolio/assets/img/clients-hero.webp">
   <meta property="og:image:width" content="1254">
   <meta property="og:image:height" content="1254">
   <link rel="canonical" href="https://se2je.github.io/qyedo-public-porftolio/clients/">
-  <link rel="stylesheet" href="../assets/clients.css?v=2">
-  <script src="../assets/clients.js" defer></script>
+  <link rel="stylesheet" href="../assets/clients.css?v=3">
+  <link rel="stylesheet" href="../assets/clients-demo.css">
+  <script src="../assets/clients.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -36,18 +37,100 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow author"><span aria-hidden="true"></span> Виталий Левин · веб-разработка</p>
-        <h1 id="hero-title">Сайты, которые <em>работают</em><br class="hero-break"> на бизнес<span>.</span></h1>
-        <p class="hero-description">Лендинг для заявок, сайт с удобной админкой или магазин с оплатой онлайн. Сам соберу, подключу нужные сервисы и доведу до запуска.</p>
+        <h1 id="hero-title">Сайты и&nbsp;сервисы<br class="hero-break"> <em>для бизнеса<span>.</span></em></h1>
+        <p class="hero-description">Запущу сайт с админкой или магазин с онлайн-оплатой. Соберу CRM под ваш процесс и Telegram-бота, который возьмёт на себя запись, заявки или поддержку.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#contact">Обсудить мой проект <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#work">Посмотреть кейсы <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#demo">Попробовать демо <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="hero-art" aria-hidden="true">
-        <div class="hero-image">
-          <img src="../assets/img/clients-hero.webp" alt="" width="1254" height="1254" fetchpriority="high">
+      <section id="demo" class="demo-stage" aria-label="Интерактивные примеры">
+        <div class="demo-dock" hidden>
+          <div class="demo-tabs" aria-label="Выбрать демо">
+            <button type="button" id="example-tab-site" data-target="example-site">Сайт</button>
+            <button type="button" id="example-tab-store" data-target="example-store">Магазин</button>
+            <button type="button" id="example-tab-crm" data-target="example-crm">CRM</button>
+            <button type="button" id="example-tab-bot" data-target="example-bot">Бот</button>
+          </div>
         </div>
-      </figure>
+        <div class="demo-device">
+          <div class="demo-bezel" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="demo-screen">
+            <section id="example-site" class="example example-site">
+              <img src="../assets/img/demo-kontur.webp" alt="" width="1280" height="853" fetchpriority="high">
+              <div class="site-preview-content">
+                <p class="site-preview-brand">КОНТУР<span>.</span></p>
+                <div>
+                  <h2>Дом ближе<br>к природе.</h2>
+                  <p>Архитектурное бюро загородных домов.</p>
+                </div>
+                <form class="site-preview-form">
+                  <label for="demo-time">Знакомство с архитектором</label>
+                  <div class="site-preview-fields">
+                    <select id="demo-time" disabled>
+                      <option>Вторник, 12:00</option>
+                      <option>Четверг, 16:00</option>
+                    </select>
+                    <button class="demo-action" type="submit" disabled>Выбрать</button>
+                  </div>
+                  <output id="demo-booking" aria-live="polite"></output>
+                </form>
+              </div>
+            </section>
+            <section id="example-store" class="example example-store" hidden>
+              <div class="store-preview-top"><strong>sonora<span>.</span></strong><span>Корзина <output id="demo-cart" aria-live="polite">0</output></span></div>
+              <div class="store-preview-main">
+                <div>
+                  <p>Беспроводные наушники</p>
+                  <h2>Wave 01</h2>
+                  <strong class="store-price">8 900 ₽</strong>
+                  <button class="demo-action" type="button" id="demo-buy" aria-pressed="false">В корзину <span aria-hidden="true">+</span></button>
+                </div>
+                <img src="../assets/img/demo-sonora.webp" alt="Наушники Wave 01" width="800" height="1000">
+              </div>
+            </section>
+            <section id="example-crm" class="example example-crm" hidden>
+              <div class="crm-preview-top"><strong>Поток<span>.</span></strong><span>Заявки команды</span></div>
+              <h2>Воронка заявок</h2>
+              <div class="crm-boards">
+                <div class="crm-lane" data-lane="0">
+                  <h3>Новые</h3>
+                  <div id="demo-deal" class="crm-card">
+                    <strong>Сайт для студии</strong>
+                    <span>Заявка с сайта</span>
+                    <button class="demo-action" type="button" id="demo-deal-next">В работу <span aria-hidden="true">→</span></button>
+                  </div>
+                </div>
+                <div class="crm-lane" data-lane="1">
+                  <h3>В работе</h3>
+                  <div class="crm-card"><strong>Каталог мебели</strong><span>Смета на согласовании</span></div>
+                </div>
+                <div class="crm-lane" data-lane="2">
+                  <h3>Завершены</h3>
+                  <div class="crm-card"><strong>Пробный запуск</strong><span>Проект передан</span></div>
+                </div>
+              </div>
+              <output class="crm-status" id="demo-deal-status" aria-live="polite">Переведите заявку в следующий этап.</output>
+            </section>
+            <section id="example-bot" class="example example-bot" hidden>
+              <div class="bot-preview-top"><span class="bot-avatar" aria-hidden="true">Б</span><div><h2>Бот студии «Баланс»</h2><p>Помощник по записи</p></div></div>
+              <div class="bot-chat" aria-live="polite" aria-atomic="true">
+                <p id="demo-question" class="bot-question" hidden></p>
+                <p id="demo-reply" class="bot-reply">Привет! Помогу выбрать занятие и подскажу, когда есть свободные места.</p>
+              </div>
+              <div class="bot-options" aria-label="Вопросы боту">
+                <button type="button" data-bot="schedule">Расписание</button>
+                <button type="button" data-bot="price">Сколько стоит?</button>
+                <button type="button" data-bot="book">Хочу записаться</button>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="demo-caption">
+          <p>Интерактивное демо · условные данные</p>
+          <a class="text-link" href="#contact" data-demo-contact data-project="business">Хочу такой сайт <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </section>
 
     <div class="wrap proof" aria-label="Разработка и запуск">
@@ -66,6 +149,7 @@
           <button type="button" id="tab-landing" data-service="landing">Лендинг</button>
           <button type="button" id="tab-business" data-service="business">Сайт с админкой</button>
           <button type="button" id="tab-shop" data-service="shop">Интернет-магазин</button>
+          <button type="button" id="tab-automation" data-service="automation">CRM и боты</button>
           <button type="button" id="tab-custom" data-service="custom">Свой проект</button>
         </div>
 
@@ -132,6 +216,21 @@
             </div>
             <div class="demo-note"><b>✓</b><span>Оплата получена</span></div>
           </div>
+        </div>
+
+        <div class="service-panel automation" id="service-automation">
+          <div class="service-copy">
+            <h3>Вести заявки в CRM и отвечать через бота</h3>
+            <p>Соберу CRM под ваши этапы работы или Telegram-бота для записи и поддержки. Если нужно, свяжу их, чтобы заявки из чата попадали в общую воронку.</p>
+            <ul><li>Воронка заявок, карточки клиентов и роли</li><li>Запись, ответы на вопросы и уведомления в Telegram</li><li>Интеграции с сайтом, календарём и рабочими сервисами</li></ul>
+            <a class="button button-panel" data-project="automation" href="#contact">Обсудить автоматизацию <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="service-visual automation-link" href="#demo" data-demo-open="example-crm">
+            <span class="automation-preview">
+              <strong>Попробуйте CRM</strong>
+              <span>Переведите заявку на следующий этап в демо. <b aria-hidden="true">↗</b></span>
+            </span>
+          </a>
         </div>
 
         <div class="service-panel custom" id="service-custom">
@@ -229,6 +328,8 @@
             <option value="landing">Лендинг</option>
             <option value="business">Сайт с админкой</option>
             <option value="shop">Интернет-магазин</option>
+            <option value="automation">CRM или автоматизация</option>
+            <option value="bot">Telegram-бот</option>
             <option value="custom">Свой проект</option>
           </select>
           <label for="project-description">Пару слов о задаче</label>
