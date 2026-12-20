@@ -14,9 +14,9 @@
   <meta property="og:image:width" content="1254">
   <meta property="og:image:height" content="1254">
   <link rel="canonical" href="https://se2je.github.io/qyedo-public-porftolio/clients/">
-  <link rel="stylesheet" href="../assets/clients.css?v=3">
-  <link rel="stylesheet" href="../assets/clients-demo.css?v=4">
-  <script src="../assets/clients.js?v=4" defer></script>
+  <link rel="stylesheet" href="../assets/clients.css?v=4">
+  <link rel="stylesheet" href="../assets/clients-demo.css?v=5">
+  <script src="../assets/clients.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -25,10 +25,11 @@
       <a class="brand" href="#top" aria-label="qyedo, наверх">qyedo<span>.</span></a>
       <nav aria-label="Разделы страницы">
         <a href="#services">Что делаю</a>
-        <a href="#work">Кейсы</a>
+        <a class="nav-work" href="#work">Кейсы</a>
         <a href="#about">Обо мне</a>
       </nav>
-      <a class="button button-outline" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a>
+      <a class="button button-outline header-project" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary header-telegram" href="https://t.me/qyedo" target="_blank" rel="noopener" aria-label="Написать в Telegram">Написать <span aria-hidden="true">↗</span></a>
     </div>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
@@ -38,7 +39,7 @@
       <div class="hero-copy">
         <p class="eyebrow author"><span aria-hidden="true"></span> Виталий Левин · веб-разработка</p>
         <h1 id="hero-title">Сайты и&nbsp;сервисы<br class="hero-break"> <em>для бизнеса<span>.</span></em></h1>
-        <p class="hero-description">Запущу сайт с админкой или магазин с онлайн-оплатой. Соберу CRM под ваш процесс и Telegram-бота, который возьмёт на себя запись, заявки или поддержку.</p>
+        <p class="hero-description">Создам сайт для заявок или магазин с онлайн-оплатой. Если заказы и записи теряются в чатах, соберу CRM или Telegram-бота под ваш процесс.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="#demo">Попробовать демо <span aria-hidden="true">↓</span></a>
@@ -287,21 +288,21 @@
     <section id="work" class="work section" aria-labelledby="work-title">
       <div class="wrap">
         <header class="section-header" data-reveal>
-          <h2 id="work-title">Что уже запустили<span>.</span></h2>
+          <h2 id="work-title">Запущенные проекты<span>.</span></h2>
         </header>
         <div class="work-grid">
           <article class="project" data-reveal>
             <a class="project-cover cover-volkoff" href="https://volkoffmvs.com/" target="_blank" rel="noopener" aria-label="Открыть интернет-магазин VOLKOFF">
               <div class="case-window">
                 <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-                <img src="../assets/img/more-volkoff.webp" alt="" loading="lazy" decoding="async">
+                <img src="../assets/img/more-volkoff.webp?v=2" alt="" width="1600" height="1067" loading="lazy" decoding="async">
               </div>
               <span class="cover-arrow" aria-hidden="true">↗</span>
             </a>
             <div class="project-copy">
               <p class="eyebrow">Интернет-магазин</p>
               <h3>VOLKOFF</h3>
-              <p>Витрина для независимого бренда одежды. Каталог выводит коллекцию на первый план: фото, названия и цены видны сразу.</p>
+              <p>Сайт независимого бренда одежды. Покупатель может отфильтровать каталог, сохранить вещи в избранное и перейти к заказу в Telegram или по почте.</p>
               <a class="text-link" href="https://volkoffmvs.com/" target="_blank" rel="noopener">Открыть магазин <span aria-hidden="true">↗</span></a>
             </div>
           </article>
@@ -319,6 +320,19 @@
               <h3>MetaForge</h3>
               <p>Проекты, задачи, клиенты и документы в одном рабочем пространстве. Сотрудники видят данные и инструменты, доступные их роли.</p>
               <a class="text-link" href="../employers/#case-metaforge">Читать кейс <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project project-mini" data-reveal>
+            <a class="project-cover cover-bac" href="../employers/#case-bac" aria-label="Читать кейс BAC Token">
+              <div class="case-phone case-phone-secondary"><img src="../assets/img/bac-app-projects.webp" alt="" width="556" height="862" loading="lazy" decoding="async"></div>
+              <div class="case-phone"><img src="../assets/img/bac-app-home.webp" alt="" width="560" height="866" loading="lazy" decoding="async"></div>
+              <span class="cover-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="project-copy">
+              <p class="eyebrow">Приложение внутри Telegram</p>
+              <h3>BAC Token</h3>
+              <p>Участники сообщества открывают приложение прямо в Telegram, смотрят проекты, управляют профилем и пользуются внутренним магазином.</p>
+              <a class="text-link" href="../employers/#case-bac">Читать кейс <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
@@ -341,13 +355,38 @@
       </div>
     </section>
 
+    <section id="faq" class="faq section" aria-labelledby="faq-title">
+      <div class="wrap faq-inner">
+        <header data-reveal>
+          <h2 id="faq-title">Перед стартом<span>.</span></h2>
+          <p>Что обычно спрашивают перед первым сообщением.</p>
+        </header>
+        <div class="faq-list" data-reveal>
+          <details>
+            <summary>Сколько это стоит?</summary>
+            <p>Оценка зависит от объёма: сколько нужно страниц, что должно работать в админке и какие сервисы подключаем. После короткого обсуждения предложу объём для первого запуска и оценю его.</p>
+          </details>
+          <details>
+            <summary>Можно прийти без ТЗ и дизайна?</summary>
+            <p>Да. Расскажите, чем занимаетесь и что должно стать проще для вас или клиентов. Если есть текущий сайт или примеры, приложите ссылки. Структуру и первый макет соберу я.</p>
+          </details>
+          <details>
+            <summary>Можно улучшить то, что уже работает?</summary>
+            <p>Да. Могу разобрать текущий сайт и предложить точечную правку: упростить форму заявки, подключить оплату или перенести заявки в CRM.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="contact section" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div data-reveal>
           <h2 id="contact-title">Расскажите<br>о проекте<span>.</span></h2>
           <p>Пары предложений достаточно. Напишите, чем занимается ваш бизнес и что должен делать сайт. Предложу, с чего начать, и скажу, что нужно для оценки.</p>
-          <a class="text-link" href="mailto:qyedodev@gmail.com">qyedodev@gmail.com <span aria-hidden="true">↗</span></a>
-          <a class="text-link contact-fallback" href="https://t.me/qyedo" target="_blank" rel="noopener">Написать в Telegram <span aria-hidden="true">↗</span></a>
+          <div class="contact-links">
+            <a class="button button-primary" href="https://t.me/qyedo" target="_blank" rel="noopener">Написать в Telegram <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="mailto:qyedodev@gmail.com">qyedodev@gmail.com <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <form class="brief" data-reveal hidden>
           <label for="project-type">Что нужно сделать?</label>

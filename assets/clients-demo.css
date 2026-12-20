@@ -352,17 +352,17 @@
 }
 
 @media (max-width: 680px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .hero h1 { font-size: clamp(38px, 10.1vw, 66px); }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero h1 { font-size: clamp(36px, 9.7vw, 62px); }
   .demo-stage { --rest-x: 0deg; --rest-y: 0deg; padding: 0; scroll-margin-top: 28px; }
   .demo-device { padding: 6px; border-radius: 17px; }
   .demo-screen { border-radius: 10px; }
   .demo-toolbar { gap: 4px; padding: 0 0 5px; }
   .demo-bezel { gap: 3px; padding-inline: 2px; }
   .demo-bezel i { width: 4px; height: 4px; }
-  .example { min-height: 296px; }
+  .example { min-height: 275px; }
   .bot-compose input { font-size: 16px; }
-  .demo-caption { margin-top: 23px; }
+  .demo-caption { margin-top: 15px; gap: 0 8px; }
 }
 
 @media (min-width: 681px) and (max-height: 800px) {

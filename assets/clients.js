@@ -255,7 +255,6 @@
     });
   });
   brief.hidden = false;
-  document.querySelector('.contact-fallback').hidden = true;
 
   if ('IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
     const observer = new IntersectionObserver(entries => {
